@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>بوابة القبول الجامعي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { tajawal: ['Tajawal', 'sans-serif'] },
+    }
+  }
+}
+</script>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html {
+  font-family: 'Tajawal', sans-serif;
+  background: #f2f2f7;
+  color: #1c1c1e;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: #f2f2f7;
+  color: #1c1c1e;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  min-height: 100vh;
+  padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Hide scrollbar visually but keep scroll functional */
+body::-webkit-scrollbar { width: 0; background: transparent; }
+body { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* ─── Card ─── */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.card-inner {
+  background: #f9f9fb;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+/* ─── Views ─── */
+.view-section {
+  padding: 16px 16px 28px;
+}
+
+.view-section.hidden {
+  display: none !important;
+}
+
+.view-section.fade-in {
+  animation: viewFadeIn 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes viewFadeIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.995); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ─── Bottom Navigation ─── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: rgba(249, 249, 251, 0.82);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-top: 0.5px solid rgba(0,0,0,0.12);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 0 2px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.2s ease;
+  flex: 1;
+}
+
+.nav-btn:active { transform: scale(0.88); }
+
+.nav-btn svg {
+  width: 25px;
+  height: 25px;
+  stroke-width: 1.7;
+  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-btn .nav-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: #8e8e93;
+  transition: color 0.25s ease, font-weight 0.25s ease;
+}
+
+.nav-btn.active svg { stroke: #007aff; transform: scale(1.06); }
+.nav-btn.active .nav-label { color: #007aff; font-weight: 700; }
+.nav-btn:not(.active) svg { stroke: #8e8e93; }
+
+/* ─── Result Ring ─── */
+.result-ring {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.result-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.result-ring circle { fill: none; stroke-width: 7; stroke-linecap: round; }
+.result-ring .track { stroke: #e5e5ea; }
+.result-ring .progress {
+  stroke: #007aff;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), stroke 0.4s ease;
+  filter: drop-shadow(0 2px 8px rgba(0,122,255,0.25));
+}
+
+.result-value {
+  font-size: 50px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1;
+  color: #1c1c1e;
+}
+
+/* ─── iOS Toggle ─── */
+.ios-toggle {
+  width: 51px;
+  height: 31px;
+  border-radius: 16px;
+  background: #e5e5ea;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.28s ease;
+  flex-shrink: 0;
+}
+
+.ios-toggle.on { background: #34c759; }
+
+.ios-toggle .knob {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.1);
+}
+
+.ios-toggle.on .knob { transform: translateX(-20px); }
+
+/* ─── iOS Input ─── */
+.ios-input {
+  width: 100%;
+  background: #f2f2f7;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1c1c1e;
+  outline: none;
+  transition: all 0.25s ease;
+  direction: rtl;
+}
+
+.ios-input:focus {
+  background: #fff;
+  border-color: #007aff;
+  box-shadow: 0 0 0 3.5px rgba(0,122,255,0.1);
+}
+
+.ios-input::placeholder { color: #c7c7cc; font-weight: 400; }
+
+/* ─── Percent Input ─── */
+.pct-input {
+  width: 68px;
+  background: #f2f2f7;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  padding: 7px 8px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1c1c1e;
+  text-align: center;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.pct-input:focus { background: #fff; border-color: #007aff; }
+
+/* ─── Grade Slider ─── */
+.grade-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #e5e5ea;
+  outline: none;
+  direction: ltr;
+  cursor: pointer;
+}
+
+.grade-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18), 0 0 1px rgba(0,0,0,0.1);
+  transition: transform 0.12s ease;
+}
+
+.grade-slider::-webkit-slider-thumb:active { transform: scale(1.18); }
+
+/* ─── Validation Bar ─── */
+.valid-bar { height: 4px; border-radius: 2px; background: #e5e5ea; overflow: hidden; }
+.valid-fill { height: 100%; border-radius: 2px; transition: width 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.35s ease; }
+
+/* ─── Timeline ─── */
+.tl-line {
+  position: absolute;
+  right: 18px;
+  top: 0;
+  bottom: 0;
+  width: 2.5px;
+  background: linear-gradient(180deg, #007aff 0%, #af52de 50%, #ff2d55 100%);
+  opacity: 0.18;
+  border-radius: 2px;
+}
+
+.tl-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  position: absolute;
+  right: 12px;
+  top: 6px;
+  z-index: 2;
+  box-shadow: 0 0 0 4px #f2f2f7, 0 0 10px currentColor;
+}
+
+.tl-item {
+  position: relative;
+  padding-right: 48px;
+  padding-bottom: 20px;
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+.tl-item.show {
+  animation: tlSlide 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes tlSlide {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.tl-item:nth-child(2)  { animation-delay: 0.04s; }
+.tl-item:nth-child(3)  { animation-delay: 0.08s; }
+.tl-item:nth-child(4)  { animation-delay: 0.12s; }
+.tl-item:nth-child(5)  { animation-delay: 0.16s; }
+.tl-item:nth-child(6)  { animation-delay: 0.20s; }
+.tl-item:nth-child(7)  { animation-delay: 0.24s; }
+.tl-item:nth-child(8)  { animation-delay: 0.28s; }
+.tl-item:nth-child(9)  { animation-delay: 0.32s; }
+.tl-item:nth-child(10) { animation-delay: 0.36s; }
+.tl-item:nth-child(11) { animation-delay: 0.40s; }
+.tl-item:nth-child(12) { animation-delay: 0.44s; }
+
+/* ─── Badge ─── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ─── Skill Tag ─── */
+.skill-tag {
+  display: inline-flex;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: #f2f2f7;
+  color: #8e8e93;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 3px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  border: 1.5px solid transparent;
+  user-select: none;
+}
+
+.skill-tag.sel {
+  background: rgba(0,122,255,0.08);
+  color: #007aff;
+  border-color: rgba(0,122,255,0.2);
+}
+
+/* ─── Entry Animation ─── */
+.entry-anim { animation: entryPop 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+@keyframes entryPop { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* ─── Remove Btn ─── */
+.rm-btn {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(255,59,48,0.08); border: none; color: #ff3b30;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 13px; font-weight: 700;
+  transition: all 0.18s ease; flex-shrink: 0;
+}
+.rm-btn:active { transform: scale(0.82); background: rgba(255,59,48,0.16); }
+
+/* ─── CTA Button ─── */
+.cta-btn {
+  position: relative; overflow: hidden;
+  background: #007aff; border: none; border-radius: 14px;
+  padding: 16px 32px; color: #fff;
+  font-family: 'Tajawal', sans-serif; font-size: 17px; font-weight: 700;
+  cursor: pointer; width: 100%;
+  transition: background 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 4px 14px rgba(0,122,255,0.25);
+}
+.cta-btn:active { transform: scale(0.97); }
+.cta-btn::after {
+  content: ''; position: absolute; top: -50%; left: -60%; width: 220%; height: 220%;
+  background: linear-gradient(45deg, transparent 35%, rgba(255,255,255,0.13) 50%, transparent 65%);
+  animation: shimmer 3.5s ease-in-out infinite;
+}
+@keyframes shimmer { 0%{transform:translateX(-100%) rotate(25deg)} 100%{transform:translateX(100%) rotate(25deg)} }
+
+/* ─── Section Icon ─── */
+.sec-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+/* ─── Haptic ─── */
+.haptic:active { transform: scale(0.96); transition: transform 0.08s ease; }
+
+/* ─── Pulse ─── */
+@keyframes ringPulse {
+  0%, 100% { filter: drop-shadow(0 2px 8px rgba(0,122,255,0.25)); }
+  50%      { filter: drop-shadow(0 2px 18px rgba(0,122,255,0.45)); }
+}
+.ring-pulse .progress { animation: ringPulse 2s ease-in-out infinite; }
+</style>
+</head>
+
+<body class="font-tajawal">
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  VIEW 1: CALCULATOR                                           -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="view-section" id="view-calc">
+  <div class="text-center pt-5 pb-1">
+    <h1 class="text-[22px] font-extrabold text-gray-900">حاسبة الموزونة</h1>
+    <p class="text-[13px] text-gray-400 mt-1">احسب درجتك الموزونة بمرونة تامة</p>
+  </div>
+
+  <div class="py-5">
+    <div class="result-ring" id="resultRing">
+      <svg viewBox="0 0 190 190">
+        <circle class="track" cx="95" cy="95" r="84"/>
+        <circle class="progress" id="progressCircle" cx="95" cy="95" r="84"
+          stroke-dasharray="527.79" stroke-dashoffset="527.79"/>
+      </svg>
+      <div class="text-center">
+        <div class="result-value" id="resultNumber">0</div>
+        <div class="text-[11px] text-gray-400 mt-0.5 font-semibold">من ١٠٠</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card px-5 py-4 mb-4">
+    <div class="flex justify-between items-center mb-2">
+      <span class="text-[13px] font-semibold text-gray-500">مجموع النسب</span>
+      <span class="text-[13px] font-extrabold" id="totalPctLabel" style="color:#007aff">0%</span>
+    </div>
+    <div class="valid-bar">
+      <div class="valid-fill" id="validFill" style="width:0%;background:#ff3b30"></div>
+    </div>
+    <p class="text-[11px] mt-2 font-semibold" id="validMsg" style="color:#ff3b30">يجب أن يكون المجموع ١٠٠٪</p>
+  </div>
+
+  <div id="subjectsContainer" class="space-y-3 pb-4"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  VIEW 2: TIMELINE                                             -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="view-section hidden" id="view-timeline">
+  <div class="text-center pt-5 pb-5">
+    <h1 class="text-[22px] font-extrabold text-gray-900">مواعيد القبول</h1>
+    <p class="text-[13px] text-gray-400 mt-1">الجدول الزمني للعام الجامعي</p>
+  </div>
+  <div class="relative" id="timelineBox" style="padding-bottom:16px">
+    <div class="tl-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  VIEW 3: MAJOR RECOMMENDER (مكتشف الميول)                     -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="view-section hidden" id="view-cv">
+  <div id="quiz-container"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  BOTTOM NAV                                                   -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<nav class="bottom-nav">
+  <div class="flex items-center" style="height:54px">
+    <div class="nav-btn" data-target="cv" onclick="go('cv')">
+      <svg fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.7" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+      <span class="nav-label">الميول</span>
+    </div>
+    <div class="nav-btn" data-target="timeline" onclick="go('timeline')">
+      <svg fill="none" viewBox="0 0 24 24"><rect stroke="currentColor" x="3" y="4" width="18" height="18" rx="2"/><line stroke="currentColor" x1="16" y1="2" x2="16" y2="6"/><line stroke="currentColor" x1="8" y1="2" x2="8" y2="6"/><line stroke="currentColor" x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span class="nav-label">المواعيد</span>
+    </div>
+    <div class="nav-btn active" data-target="calc" onclick="go('calc')">
+      <svg fill="none" viewBox="0 0 24 24"><rect stroke="currentColor" x="4" y="2" width="16" height="20" rx="2.5"/><rect stroke="currentColor" x="7.5" y="5.5" width="9" height="4" rx="1"/><circle fill="currentColor" cx="8.5" cy="14" r="0.9"/><circle fill="currentColor" cx="12" cy="14" r="0.9"/><circle fill="currentColor" cx="15.5" cy="14" r="0.9"/><circle fill="currentColor" cx="8.5" cy="17.5" r="0.9"/><circle fill="currentColor" cx="12" cy="17.5" r="0.9"/><circle fill="currentColor" cx="15.5" cy="17.5" r="0.9"/></svg>
+      <span class="nav-label">الحاسبة</span>
+    </div>
+  </div>
+</nav>
+
+<!-- Quiz Styles -->
+<style>
+/* ─── Quiz Animations ─── */
+@keyframes quizSlideIn {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes quizFadeIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes quizPop {
+  0%   { transform: scale(0.92); opacity: 0; }
+  60%  { transform: scale(1.02); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes confettiBurst {
+  0%   { transform: scale(0) rotate(0deg); opacity: 1; }
+  50%  { opacity: 1; }
+  100% { transform: scale(1.4) rotate(180deg); opacity: 0; }
+}
+@keyframes barGrow {
+  from { width: 0%; }
+}
+
+.quiz-slide-in { animation: quizSlideIn 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+.quiz-fade-in  { animation: quizFadeIn  0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+.quiz-pop      { animation: quizPop     0.5s  cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.bar-grow      { animation: barGrow     0.8s  cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+
+.quiz-option {
+  background: #ffffff;
+  border: 1.5px solid rgba(0,0,0,0.06);
+  border-radius: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.02);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.quiz-option:active {
+  transform: scale(0.97);
+  background: rgba(0,122,255,0.04);
+}
+.quiz-option.selected {
+  background: rgba(0,122,255,0.06);
+  border-color: #007aff;
+  box-shadow: 0 0 0 3px rgba(0,122,255,0.08);
+}
+
+.quiz-progress-bar {
+  height: 3px;
+  background: #e5e5ea;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #007aff, #5ac8fa);
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.result-major-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(0,0,0,0.05);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03), 0 3px 10px rgba(0,0,0,0.02);
+}
+</style>
+
+<script>
+/* ================================================================
+   NAVIGATION — BULLETPROOF FIX
+   ================================================================ */
+const views = {
+  calc:     document.getElementById('view-calc'),
+  timeline: document.getElementById('view-timeline'),
+  cv:       document.getElementById('view-cv'),
+};
+let activeView = 'calc';
+let timelineBuilt = false;
+
+function go(target) {
+  if (target === activeView) return;
+
+  // 1) Hide ALL views by adding .hidden
+  Object.keys(views).forEach(key => {
+    views[key].classList.add('hidden');
+    views[key].classList.remove('fade-in');
+  });
+
+  // 2) Show target view
+  const el = views[target];
+  el.classList.remove('hidden');
+
+  // 3) Re-trigger fade-in animation via reflow
+  void el.offsetWidth;
+  el.classList.add('fade-in');
+
+  // 4) Update nav buttons
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.target === target);
+  });
+
+  // 5) Build timeline once
+  if (target === 'timeline' && !timelineBuilt) {
+    timelineBuilt = true;
+    buildTimeline();
+  }
+
+  activeView = target;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
+/* ================================================================
+   CALCULATOR
+   ================================================================ */
+const subjects = [
+  { id:'than', name:'الثانوية العامة', icon:'🎓', clr:'#007aff', on:true, grade:95, pct:30 },
+  { id:'qudr', name:'القدرات العامة',  icon:'🧠', clr:'#af52de', on:true, grade:85, pct:30 },
+  { id:'tahs', name:'التحصيلي',        icon:'📝', clr:'#ff9500', on:true, grade:80, pct:40 },
+];
+
+function renderSubjects() {
+  const box = document.getElementById('subjectsContainer');
+  box.innerHTML = subjects.map((s, i) => `
+    <div class="card p-5 transition-opacity duration-300 ${s.on ? '' : 'opacity-40'}" id="sc-${s.id}">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <span class="text-xl">${s.icon}</span>
+          <span class="font-bold text-[15px] text-gray-900">${s.name}</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] text-gray-400 font-semibold">النسبة</span>
+            <div class="relative">
+              <input type="number" class="pct-input" value="${s.pct}" min="0" max="100"
+                ${s.on ? '' : 'disabled'}
+                onchange="setPct(${i},this.value)"
+                oninput="setPct(${i},this.value)">
+              <span class="absolute left-1.5 top-1/2 -translate-y-1/2 text-[11px] text-gray-400 pointer-events-none">%</span>
+            </div>
+          </div>
+          <div class="ios-toggle ${s.on ? 'on' : ''}" onclick="toggleSub(${i})"><div class="knob"></div></div>
+        </div>
+      </div>
+      ${s.on ? `
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[13px] text-gray-500 font-medium">الدرجة</span>
+          <span class="text-[26px] font-extrabold" id="gd-${s.id}" style="color:${s.clr}">${s.grade}</span>
+        </div>
+        <input type="range" class="grade-slider" min="0" max="100" value="${s.grade}"
+          oninput="setGrade(${i},this.value)"
+          style="background:linear-gradient(to right,${s.clr} ${s.grade}%,#e5e5ea ${s.grade}%)">
+      </div>` : ''}
+    </div>
+  `).join('');
+  recalc();
+}
+
+function toggleSub(i) {
+  subjects[i].on = !subjects[i].on;
+  if (!subjects[i].on) subjects[i].pct = 0;
+  renderSubjects();
+}
+
+function setGrade(i, v) {
+  v = Math.max(0, Math.min(100, +v || 0));
+  subjects[i].grade = v;
+  const d = document.getElementById('gd-' + subjects[i].id);
+  if (d) d.textContent = Math.round(v);
+  const card = document.getElementById('sc-' + subjects[i].id);
+  if (card) {
+    const sl = card.querySelector('.grade-slider');
+    if (sl) sl.style.background = `linear-gradient(to right,${subjects[i].clr} ${v}%,#e5e5ea ${v}%)`;
+  }
+  recalc();
+}
+
+function setPct(i, v) {
+  subjects[i].pct = Math.max(0, Math.min(100, +v || 0));
+  recalc();
+}
+
+let curResult = 0;
+function recalc() {
+  const total = subjects.reduce((s, x) => s + x.pct, 0);
+  const ok = Math.abs(total - 100) < 0.01 && subjects.some(s => s.on);
+  const fill = Math.min(total, 100);
+
+  document.getElementById('validFill').style.width = fill + '%';
+  document.getElementById('validFill').style.background = ok ? '#34c759' : total > 100 ? '#ff3b30' : '#ff9500';
+  document.getElementById('totalPctLabel').textContent = total + '%';
+  document.getElementById('totalPctLabel').style.color = ok ? '#34c759' : '#ff3b30';
+
+  const msg = document.getElementById('validMsg');
+  if (ok)             { msg.textContent = '✓ المجموع صحيح';  msg.style.color = '#34c759'; }
+  else if (total>100) { msg.textContent = 'المجموع يتجاوز ١٠٠٪ بمقدار ' + (total-100) + '٪'; msg.style.color = '#ff3b30'; }
+  else                { msg.textContent = 'متبقي ' + (100-total) + '٪ للوصول إلى ١٠٠٪'; msg.style.color = '#ff9500'; }
+
+  let res = 0;
+  if (ok) subjects.forEach(s => { if (s.on) res += (s.grade * s.pct) / 100; });
+  animateResult(res, ok);
+}
+
+function animateResult(target, valid) {
+  const el   = document.getElementById('resultNumber');
+  const circ = document.getElementById('progressCircle');
+  const C    = 2 * Math.PI * 84;
+  const from = curResult;
+  const t0   = performance.now();
+
+  (function tick(now) {
+    const p = Math.min((now - t0) / 600, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    const v = from + (target - from) * e;
+
+    el.textContent = (Math.round(v * 10) / 10).toString();
+    circ.setAttribute('stroke-dashoffset', C - (v / 100) * C);
+
+    let col = '#c7c7cc';
+    if (valid) {
+      if (v >= 90)      col = '#34c759';
+      else if (v >= 75) col = '#007aff';
+      else if (v >= 60) col = '#ff9500';
+      else              col = '#ff3b30';
+    }
+    circ.setAttribute('stroke', col);
+
+    const ring = document.getElementById('resultRing');
+    ring.classList.toggle('ring-pulse', valid && v >= 90);
+
+    if (p < 1) requestAnimationFrame(tick);
+    else curResult = target;
+  })(t0);
+}
+
+renderSubjects();
+
+
+/* ================================================================
+   TIMELINE
+   ================================================================ */
+const tlData = [
+  { t:'إضافة الرغبات', d:'5 نوفمبر - 24 يونيو', txt:'تُمكّن هذه المرحلة الطلبة من استعراض التخصصات المتاحة في الجامعات والكليات وترتيب رغباتهم بحسب أولوياتهم الأكاديمية والمهنية.', c:'#007aff', s:'مستمر' },
+  { t:'التقديم على الابتعاث الخارجي', d:'10 يناير - 7 مايو', txt:'تقديم الطلبات في برنامج خادم الحرمين الشريفين للابتعاث الخارجي عبر البوابة الموحدة.', c:'#af52de', s:'مستمر' },
+  { t:'المقابلات الشخصية واختبارات القبول', d:'1 أبريل - 5 يوليو', txt:'تبدأ الجامعات بإجراء المقابلات الشخصية واختبارات القبول الإضافية للتخصصات التي تتطلب ذلك.', c:'#5ac8fa', s:'جارٍ الآن' },
+  { t:'آخر يوم لتعديل الملف الشخصي', d:'1 يونيو', txt:'تحديث البيانات الأكاديمية والاستثناءات وتعديل المعلومات الشخصية قبل بدء المفاضلة.', c:'#ff9500', s:'قادم' },
+  { t:'آخر موعد لأداء اختبار التحصيلي', d:'9 يونيو', txt:'الموعد المعتمد كآخر يوم متاح لأداء اختبار التحصيلي لاحتساب الدرجة في المفاضلة.', c:'#ff9500', s:'قادم' },
+  { t:'إعلان نتائج الابتعاث وتأكيد الاختيار', d:'12 يونيو - 14 يونيو', txt:'إعلان نتائج القبول في الابتعاث الخارجي مع فترة محددة لتأكيد الاختيار أو الاعتذار.', c:'#ff2d55', s:'قادم' },
+  { t:'آخر يوم لإضافة التخصصات ذات الشروط', d:'14 يونيو', txt:'الموعد النهائي لإدخال التخصصات التي تتطلب شروطاً إضافية كالمقابلات أو الاختبارات.', c:'#ff3b30', s:'قادم' },
+  { t:'رصد نتائج الثانوية', d:'26 يونيو - 27 يونيو', txt:'رصد درجات الثانوية العامة آلياً في النظام لاستخدامها في حساب المفاضلة.', c:'#007aff', s:'قادم' },
+  { t:'آخر موعد لأداء اختبارات القدرات', d:'30 يونيو', txt:'الموعد المعتمد كآخر يوم متاح لأداء اختبار القدرات العامة لاحتساب الدرجة.', c:'#ff9500', s:'قادم' },
+  { t:'إظهار الفرص المتاحة', d:'28 يونيو - 9 يوليو', txt:'تبدأ المفاضلة بشكل لحظي وفقاً للدرجات. تظهر الفرص مع احتماليات القبول.', c:'#34c759', s:'قادم', prob:true },
+  { t:'إعلان نتائج القبول وتأكيد الاختيار', d:'14 يوليو - 16 يوليو', txt:'تُعرض نتائج القبول النهائية مع فترة لتأكيد القبول أو الاعتذار.', c:'#34c759', s:'نهائي' },
+];
+
+function badgeStyle(s) {
+  if (s === 'جارٍ الآن') return 'background:rgba(52,199,89,0.1);color:#34c759';
+  if (s === 'مستمر')     return 'background:rgba(0,122,255,0.1);color:#007aff';
+  if (s === 'نهائي')     return 'background:rgba(52,199,89,0.1);color:#34c759';
+  return 'background:rgba(142,142,147,0.1);color:#8e8e93';
+}
+
+function buildTimeline() {
+  const box = document.getElementById('timelineBox');
+  tlData.forEach((item, i) => {
+    const el = document.createElement('div');
+    el.className = 'tl-item show';
+    el.style.animationDelay = (i * 0.055) + 's';
+    el.innerHTML = `
+      <div class="tl-dot" style="background:${item.c};color:${item.c}"></div>
+      <div class="card-inner p-4">
+        <div class="flex items-start justify-between gap-2 mb-1.5">
+          <span class="font-bold text-[13px] text-gray-900 leading-relaxed flex-1">${item.t}</span>
+          <span class="badge" style="${badgeStyle(item.s)}">${item.s}</span>
+        </div>
+        <div class="text-[12px] font-bold mb-2" style="color:${item.c}">${item.d}</div>
+        <p class="text-[12px] text-gray-500 leading-relaxed">${item.txt}</p>
+        ${item.prob ? `
+        <div class="flex gap-2 mt-3">
+          <span class="badge" style="background:rgba(52,199,89,0.1);color:#34c759">
+            <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#34c759"/></svg>
+            احتمال عالي
+          </span>
+          <span class="badge" style="background:rgba(255,59,48,0.1);color:#ff3b30">
+            <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#ff3b30"/></svg>
+            احتمال منخفض
+          </span>
+        </div>` : ''}
+      </div>`;
+    box.appendChild(el);
+  });
+}
+
+
+/* ================================================================
+   MAJOR RECOMMENDER — مكتشف الميول الذكي
+   ================================================================ */
+const quizQuestions = [
+  {
+    q: 'كيف تتعامل مع مشكلة معقدة؟',
+    opts: [
+      { text: 'أحللها برمجياً وأبحث عن حل تقني', cat: 'tech', icon: '💻' },
+      { text: 'أنسق مع الفريق لحلها إدارياً', cat: 'admin', icon: '📊' },
+      { text: 'أصمم وأركب أداة تصلحها', cat: 'eng', icon: '⚙️' },
+      { text: 'أدرس القوانين والأنظمة المتعلقة بها', cat: 'law', icon: '⚖️' },
+    ]
+  },
+  {
+    q: 'بيئة العمل المثالية لك؟',
+    opts: [
+      { text: 'شاشات وتطبيقات ومنصات', cat: 'tech', icon: '💻' },
+      { text: 'اجتماعات وصفقات وشركات', cat: 'admin', icon: '📊' },
+      { text: 'ميدان ومشاريع وبنية تحتية', cat: 'eng', icon: '⚙️' },
+      { text: 'مستشفيات أو معامل طبية', cat: 'health', icon: '🩺' },
+    ]
+  },
+  {
+    q: 'أي من هذه المشاريع يثير حماسك؟',
+    opts: [
+      { text: 'تطوير تطبيق ذكاء اصطناعي', cat: 'tech', icon: '💻' },
+      { text: 'إطلاق علامة تجارية جديدة', cat: 'admin', icon: '📊' },
+      { text: 'تصميم مدينة ذكية (نيوم)', cat: 'eng', icon: '⚙️' },
+      { text: 'الدفاع عن قضية أو حقوق إنسان', cat: 'law', icon: '⚖️' },
+    ]
+  },
+  {
+    q: 'وش أكثر شيء يلفت انتباهك في الأخبار؟',
+    opts: [
+      { text: 'إطلاق تقنية جديدة', cat: 'tech', icon: '💻' },
+      { text: 'ارتفاع أسهم أو استحواذ شركة', cat: 'admin', icon: '📊' },
+      { text: 'اكتشاف طبي أو جراحي', cat: 'health', icon: '🩺' },
+      { text: 'تعديل في الأنظمة والقوانين', cat: 'law', icon: '⚖️' },
+    ]
+  },
+  {
+    q: 'الناس يعتمدون عليك في:',
+    opts: [
+      { text: 'حل مشاكل الأجهزة والبرامج', cat: 'tech', icon: '💻' },
+      { text: 'تنظيم الفعاليات وإدارة الميزانية', cat: 'admin', icon: '📊' },
+      { text: 'تصليح الأشياء وابتكار تصاميم', cat: 'eng', icon: '⚙️' },
+      { text: 'الاستماع لمشاكلهم ومواساتهم', cat: 'health', icon: '🩺' },
+    ]
+  },
+  {
+    q: 'لو عندك ميزانية مفتوحة، وش بتدرس؟',
+    opts: [
+      { text: 'أمن سيبراني وعلوم بيانات', cat: 'tech', icon: '💻' },
+      { text: 'إدارة مالية وتسويق', cat: 'admin', icon: '📊' },
+      { text: 'طب وجراحة', cat: 'health', icon: '🩺' },
+      { text: 'حقوق وعلوم سياسية', cat: 'law', icon: '⚖️' },
+    ]
+  },
+  {
+    q: 'طريقة تفكيرك أقرب لـ:',
+    opts: [
+      { text: 'المنطق والأكواد', cat: 'tech', icon: '💻' },
+      { text: 'الأرقام والربح', cat: 'admin', icon: '📊' },
+      { text: 'التركيب والهيكل', cat: 'eng', icon: '⚙️' },
+      { text: 'العدل والقواعد', cat: 'law', icon: '⚖️' },
+    ]
+  },
+  {
+    q: 'وش طموحك الأكبر؟',
+    opts: [
+      { text: 'ابتكار نظام يغير العالم', cat: 'tech', icon: '💻' },
+      { text: 'بناء إمبراطورية تجارية', cat: 'admin', icon: '📊' },
+      { text: 'إنقاذ الأرواح وعلاج الأمراض', cat: 'health', icon: '🩺' },
+      { text: 'إرساء العدل وحماية الحقوق', cat: 'law', icon: '⚖️' },
+    ]
+  }
+];
+
+const categoryMeta = {
+  tech:   { name: 'التقنية', icon: '💻', color: '#007aff' },
+  admin:  { name: 'الإدارة والأعمال', icon: '📊', color: '#ff9500' },
+  eng:    { name: 'الهندسة', icon: '⚙️', color: '#5856d6' },
+  health: { name: 'الصحة', icon: '🩺', color: '#34c759' },
+  law:    { name: 'القانون والفنون', icon: '⚖️', color: '#ff2d55' },
+};
+
+const hybridResults = {
+  'tech+law':    { persona: 'حارس الأنظمة الرقمية 🛡️💻', desc: 'تجمع بين التقنية والأنظمة — عقلية تحليلية مع حس قانوني.', majors: ['الأمن السيبراني', 'حوكمة البيانات', 'القانون التقني'] },
+  'tech+admin':  { persona: 'رائد الأعمال الرقمي 🚀📊', desc: 'تجمع بين التقنية والأعمال — مبتكر يفهم السوق.', majors: ['التقنية المالية (FinTech)', 'نظم المعلومات الإدارية', 'التجارة الإلكترونية'] },
+  'tech+eng':    { persona: 'مهندس المستقبل 🤖⚙️', desc: 'تجمع بين البرمجة والهندسة — صانع حلول ذكية.', majors: ['هندسة البرمجيات', 'الذكاء الاصطناعي', 'هندسة الروبوتات'] },
+  'tech+health': { persona: 'مبتكر الصحة الذكية 💻🩺', desc: 'تجمع بين التقنية والصحة — مطوّر حلول طبية رقمية.', majors: ['المعلوماتية الصحية', 'التكنولوجيا الحيوية'] },
+  'admin+law':   { persona: 'المستشار الاستراتيجي ⚖️📊', desc: 'تجمع بين الإدارة والقانون — قائد يفهم الأنظمة.', majors: ['إدارة عامة', 'موارد بشرية', 'استشارات قانونية للشركات'] },
+  'admin+eng':   { persona: 'قائد المشاريع العملاقة 📊⚙️', desc: 'تجمع بين الإدارة والهندسة — منظّم ومنفّذ.', majors: ['الهندسة الصناعية', 'إدارة المشاريع الهندسية'] },
+  'admin+health':{ persona: 'مدير المنظومة الصحية 📊🩺', desc: 'تجمع بين الإدارة والصحة — قائد في القطاع الصحي.', majors: ['إدارة صحية', 'اقتصاديات الصحة'] },
+  'eng+law':     { persona: 'مهندس الأنظمة والتشريعات ⚙️⚖️', desc: 'تجمع بين الهندسة والقانون — خبير في المعايير والتراخيص.', majors: ['هندسة السلامة', 'إدارة العقود الهندسية'] },
+  'eng+health':  { persona: 'مهندس الأجهزة الطبية ⚙️🩺', desc: 'تجمع بين الهندسة والصحة — مبتكر في التقنية الطبية.', majors: ['الهندسة الطبية الحيوية', 'هندسة الأجهزة الطبية'] },
+  'health+law':  { persona: 'حامي حقوق المرضى 🩺⚖️', desc: 'تجمع بين الصحة والقانون — مدافع عن الأخلاقيات الطبية.', majors: ['القانون الطبي', 'أخلاقيات الطب', 'الصحة العامة'] },
+};
+
+const fallbackResults = {
+  tech:   { persona: 'المبرمج المبدع 💻', majors: ['علوم حاسب', 'أمن سيبراني'] },
+  admin:  { persona: 'رجل الأعمال 📊', majors: ['إدارة أعمال', 'مالية'] },
+  eng:    { persona: 'المهندس المبتكر ⚙️', majors: ['هندسة ميكانيكية', 'هندسة كهربائية'] },
+  health: { persona: 'الطبيب الإنسان 🩺', majors: ['طب', 'تمريض'] },
+  law:    { persona: 'المحامي العادل ⚖️', majors: ['قانون', 'علوم سياسية'] },
+};
+
+let quizScores = { tech: 0, admin: 0, eng: 0, health: 0, law: 0 };
+let currentQ = -1; // -1 = welcome screen
+
+function initQuiz() {
+  quizScores = { tech: 0, admin: 0, eng: 0, health: 0, law: 0 };
+  currentQ = -1;
+  renderQuizWelcome();
+}
+
+function renderQuizWelcome() {
+  const c = document.getElementById('quiz-container');
+  c.innerHTML = `
+    <div class="quiz-fade-in" style="padding-top:60px;text-align:center;">
+      <div style="font-size:64px;margin-bottom:16px;filter:drop-shadow(0 4px 12px rgba(0,122,255,0.15))">🧭</div>
+      <h1 style="font-size:24px;font-weight:800;color:#1c1c1e;margin-bottom:8px;">مكتشف الميول الذكي</h1>
+      <p style="font-size:14px;color:#8e8e93;font-weight:500;line-height:1.8;max-width:280px;margin:0 auto 36px;">
+        أجب على ٨ أسئلة سريعة<br>واكتشف التخصص الأنسب لشخصيتك
+      </p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:40px;">
+        ${Object.values(categoryMeta).map(c => `
+          <span style="display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:20px;background:${c.color}0D;color:${c.color};font-size:12px;font-weight:700;">
+            ${c.icon} ${c.name}
+          </span>
+        `).join('')}
+      </div>
+      <button class="cta-btn haptic" onclick="startQuiz()" style="max-width:320px;margin:0 auto;display:block;">
+        ابدأ الاختبار ✨
+      </button>
+      <p style="font-size:11px;color:#c7c7cc;margin-top:20px;font-weight:500;">⏱️ أقل من دقيقتين</p>
+    </div>
+  `;
+}
+
+function startQuiz() {
+  currentQ = 0;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const c = document.getElementById('quiz-container');
+  const q = quizQuestions[currentQ];
+  const progress = ((currentQ) / quizQuestions.length) * 100;
+
+  c.innerHTML = `
+    <div class="quiz-slide-in">
+      <div class="quiz-progress-bar" style="margin-top:16px;">
+        <div class="quiz-progress-fill" style="width:${progress}%"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <span style="font-size:12px;color:#8e8e93;font-weight:600;">${currentQ + 1} من ${quizQuestions.length}</span>
+        <span style="font-size:12px;color:#007aff;font-weight:700;">${Math.round(progress)}%</span>
+      </div>
+      <h2 style="font-size:19px;font-weight:800;color:#1c1c1e;line-height:1.6;margin-bottom:24px;">
+        ${q.q}
+      </h2>
+      <div style="display:flex;flex-direction:column;gap:10px;" id="quiz-options">
+        ${q.opts.map((opt, i) => `
+          <div class="quiz-option haptic" onclick="selectOption('${opt.cat}', ${i})" id="qopt-${i}"
+               style="animation-delay:${i * 0.06}s; animation: quizFadeIn 0.35s cubic-bezier(0.25,0.46,0.45,0.94) ${i * 0.06}s both;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:22px;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:${categoryMeta[opt.cat].color}0D;">${opt.icon}</span>
+              <span style="font-size:15px;font-weight:600;color:#1c1c1e;line-height:1.5;">${opt.text}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function selectOption(cat, idx) {
+  // Visual feedback
+  document.querySelectorAll('.quiz-option').forEach(el => {
+    el.style.pointerEvents = 'none';
+    el.style.opacity = '0.5';
+    el.style.transform = 'scale(0.98)';
+  });
+  const selected = document.getElementById('qopt-' + idx);
+  selected.classList.add('selected');
+  selected.style.opacity = '1';
+  selected.style.transform = 'scale(1)';
+
+  // Add score
+  quizScores[cat]++;
+
+  // Next question after brief delay
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < quizQuestions.length) {
+      renderQuestion();
+    } else {
+      renderResult();
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 380);
+}
+
+function getTopTwo() {
+  const sorted = Object.entries(quizScores).sort((a, b) => b[1] - a[1]);
+  // Check if top 2 are tied at 0 (shouldn't happen) or only 1 has score
+  if (sorted[1][1] === 0) return { type: 'fallback', top: sorted[0][0] };
+  if (sorted[0][1] === sorted[1][1] && sorted[0][1] === sorted[2][1]) {
+    return { type: 'fallback', top: sorted[0][0] };
+  }
+  const pair = [sorted[0][0], sorted[1][0]].sort().join('+');
+  if (hybridResults[pair]) {
+    return { type: 'hybrid', pair, top1: sorted[0][0], top2: sorted[1][0] };
+  }
+  return { type: 'fallback', top: sorted[0][0] };
+}
+
+function renderResult() {
+  const result = getTopTwo();
+  const c = document.getElementById('quiz-container');
+
+  let persona, desc, majors, accentColor;
+  if (result.type === 'hybrid') {
+    const hr = hybridResults[result.pair];
+    persona = hr.persona;
+    desc = hr.desc;
+    majors = hr.majors;
+    accentColor = categoryMeta[result.top1].color;
+  } else {
+    const fb = fallbackResults[result.top];
+    persona = fb.persona;
+    desc = '';
+    majors = fb.majors;
+    accentColor = categoryMeta[result.top].color;
+  }
+
+  // Build score bars
+  const maxScore = Math.max(...Object.values(quizScores), 1);
+  const scoreBarsHTML = Object.entries(quizScores)
+    .sort((a, b) => b[1] - a[1])
+    .map(([cat, score]) => {
+      const meta = categoryMeta[cat];
+      const pct = Math.round((score / maxScore) * 100);
+      return `
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <span style="font-size:14px;width:22px;text-align:center;">${meta.icon}</span>
+          <span style="font-size:12px;font-weight:600;color:#636366;min-width:80px;">${meta.name}</span>
+          <div style="flex:1;height:8px;background:#f2f2f7;border-radius:4px;overflow:hidden;">
+            <div class="bar-grow" style="height:100%;width:${pct}%;background:${meta.color};border-radius:4px;"></div>
+          </div>
+          <span style="font-size:13px;font-weight:800;color:${meta.color};min-width:24px;text-align:center;">${score}</span>
+        </div>
+      `;
+    }).join('');
+
+  c.innerHTML = `
+    <div class="quiz-pop" style="padding-top:12px;">
+      <!-- Disclaimer -->
+      <div style="background:rgba(255,149,0,0.06);border:1px solid rgba(255,149,0,0.15);border-radius:12px;padding:10px 14px;margin-bottom:20px;display:flex;align-items:center;gap:8px;">
+        <span style="font-size:16px;">⚠️</span>
+        <span style="font-size:12px;color:#ff9500;font-weight:600;line-height:1.6;">هذه النتيجة للاسترشاد فقط ولا تُغني عن الاستشارة المتخصصة</span>
+      </div>
+
+      <!-- Persona -->
+      <div style="text-align:center;margin-bottom:24px;">
+        <div style="font-size:48px;margin-bottom:12px;">🎯</div>
+        <h2 style="font-size:22px;font-weight:800;color:#1c1c1e;margin-bottom:8px;">شخصيتك المهنية</h2>
+        <div style="font-size:18px;font-weight:800;color:${accentColor};line-height:1.6;">${persona}</div>
+        ${desc ? `<p style="font-size:13px;color:#8e8e93;font-weight:500;margin-top:8px;line-height:1.7;">${desc}</p>` : ''}
+      </div>
+
+      <!-- Score Breakdown -->
+      <div class="card p-5" style="margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+          <span style="font-size:16px;">📊</span>
+          <span style="font-size:14px;font-weight:700;color:#1c1c1e;">تحليل ميولك</span>
+        </div>
+        ${scoreBarsHTML}
+      </div>
+
+      <!-- Recommended Majors -->
+      <div style="margin-bottom:20px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+          <span style="font-size:16px;">🎓</span>
+          <span style="font-size:14px;font-weight:700;color:#1c1c1e;">التخصصات المقترحة</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${majors.map((m, i) => `
+            <div class="result-major-card quiz-fade-in" style="animation-delay:${0.15 + i * 0.1}s;display:flex;align-items:center;gap:14px;">
+              <div style="width:40px;height:40px;border-radius:12px;background:${accentColor}0D;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span style="font-size:17px;font-weight:800;color:${accentColor};">${i + 1}</span>
+              </div>
+              <span style="font-size:15px;font-weight:700;color:#1c1c1e;">${m}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Retake -->
+      <button class="cta-btn haptic" onclick="initQuiz()" style="margin-top:8px;">
+        إعادة الاختبار 🔄
+      </button>
+    </div>
+  `;
+}
+
+// Initialize quiz when the tab is first opened
+initQuiz();
+</script>
+</body>
+</html>
